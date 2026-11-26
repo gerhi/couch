@@ -1,0 +1,12 @@
+# Local configuration and data – never commit
+config.php
+data/*
+!data/.htaccess
+!data/.gitkeep
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

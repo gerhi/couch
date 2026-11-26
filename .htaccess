@@ -1,0 +1,7 @@
+Options -Indexes
+<FilesMatch "^(config\.php|config\.sample\.php|install\.lock)$">
+  Require all denied
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>

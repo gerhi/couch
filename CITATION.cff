@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "COUCH: Chatbot Outputs Under Controlled Human evaluation – comparing ELIZA, a plain LLM and a hybrid LLM with safety layer as mental health coaches"
+abstract: >-
+  COUCH is a lightweight PHP web app for workshops and teaching on LLM-based mental health
+  coaching. Participants talk to and compare three systems: ELIZA (a rule-based program in the
+  style of Weizenbaum's DOCTOR script, in English, German, Finnish and French), a plain large
+  language model, and a hybrid system that wraps the model in a safety layer (input rules,
+  optional classifier, guardrail prompt, output filter) and may suggest structured positive
+  psychology exercises. Systems can be shown openly, blinded or side by side.
+authors:
+  - family-names: Hirschfeld
+    given-names: Gerrit
+    affiliation: "Hochschule Bielefeld (HSBI)"
+version: 1.3.1
+date-released: 2026-11-23
+license: MIT
+repository-code: "https://github.com/gerhi/couch"
+keywords:
+  - psychology
+  - research software
+  - mental health
+  - large language models
+  - chatbot
+  - ELIZA
+  - AI safety
+  - positive psychology
+  - teaching

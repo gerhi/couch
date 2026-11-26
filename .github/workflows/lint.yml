@@ -1,0 +1,42 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, mbstring, openssl
+          coverage: none
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Load all rule sets and the exercise catalog
+        run: |
+          php -r 'define("COUCH_ROOT", getcwd()); require "src/ElizaScript.php";
+            foreach (ElizaScript::LANGUAGES as $l) { $s = ElizaScript::get($l); if (empty($s["keys"])) { exit(1); } }
+            $c = require "src/interventions/catalog.php"; if (count($c) < 1) { exit(1); } echo "ok\n";'
+      - name: Version numbers match
+        run: |
+          v=$(grep -oP "COUCH_VERSION = '\K[0-9.]+" src/bootstrap.php)
+          grep -q "^version: $v" CITATION.cff
+          grep -q "## \[$v\]" CHANGELOG.md
+          echo "version $v"
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: JavaScript syntax check
+        run: node --check assets/js/chat.js
